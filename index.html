@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Політика конфіденційності — Мапа тривог</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.5; color: #1a1a1a; }
+    h1 { font-size: 1.6rem; line-height: 1.25; }
+    h2 { font-size: 1.15rem; margin-top: 1.75rem; }
+    p, li { font-size: 1.05rem; }
+    .meta { color: #444; }
+  </style>
+</head>
+<body>
+  <h1>Політика конфіденційності</h1>
+  <p class="meta">Застосунок «Мапа тривог» для Android, пакет <code>ua.airalert.map</code>.<br>Оновлено 17 грудня 2026.</p>
+
+  <p>Ця сторінка описує, які дані застосунок зберігає на телефоні і куди він звертається в мережі. У розробника немає власного сервера для цього застосунку, облікового запису і аналітики.</p>
+
+  <h2>Що зберігається на телефоні</h2>
+  <ul>
+    <li>Список регіонів, на які ви підписалися, і перемикач фонових сповіщень.</li>
+    <li>Ключ API, якщо ви його зберегли в налаштуваннях. Він лишається на цьому телефоні, у резервну копію Android не входить і з телефону нікуди не надсилається.</li>
+    <li>Кеш мапи тривог і довідника регіонів, щоб екран відкривався без мережі.</li>
+  </ul>
+
+  <h2>Куди йдуть запити</h2>
+  <p>Застосунок завантажує стан тривог, довідник регіонів і добову історію з <a href="https://tryvoha.online/">tryvoha.online</a>. У запиті історії є ідентифікатор регіону, який ви відкрили. Разом із запитом передається технічний рядок <code>User-Agent: AirAlertMap/0.1 Android</code>. Ім’я, адреса електронної пошти, номер телефону, місцезнаходження і рекламний ідентифікатор не передаються.</p>
+  <p>Ці запити отримує оператор tryvoha.online, не розробник застосунку.</p>
+
+  <h2>Чого застосунок не робить</h2>
+  <ul>
+    <li>Не просить геолокацію, контакти, фото чи доступ до файлів.</li>
+    <li>Не показує рекламу і не підключає аналітику.</li>
+    <li>Не створює обліковий запис і не збирає дані дітей свідомо. Застосунок не призначений спеціально для дітей.</li>
+  </ul>
+
+  <h2>Сповіщення</h2>
+  <p>Сповіщення створює сам телефон після чергової перевірки tryvoha.online. Окремого push-сервера розробника немає.</p>
+
+  <h2>Контакт</h2>
+  <p>Питання щодо цієї політики: <a href="https://github.com/uasm1le">github.com/uasm1le</a>.</p>
+
+  <h2>Privacy policy (English)</h2>
+  <p class="meta">Android app “Мапа тривог”, package <code>ua.airalert.map</code>. Updated 17 December 2026.</p>
+  <p>The developer does not run a backend, account system, or analytics for this app.</p>
+  <p>On the device the app stores the regions you subscribe to, the background-notification switch, an API key if you save one, and a cache of alert and region data. The API key stays on the phone, is excluded from Android backup, and is not sent anywhere.</p>
+  <p>The app loads alert status, the region directory, and 24-hour history from <a href="https://tryvoha.online/">tryvoha.online</a>. A history request includes the region id you opened. Requests send the technical header <code>User-Agent: AirAlertMap/0.1 Android</code>. The app does not send your name, email, phone number, location, or advertising id. tryvoha.online receives these requests; the developer does not.</p>
+  <p>The app does not request location, contacts, photos, or files, does not show ads, and is not directed at children. Notifications are created on the phone. There is no developer push server.</p>
+  <p>Contact: <a href="https://github.com/uasm1le">github.com/uasm1le</a>.</p>
+</body>
+</html>
