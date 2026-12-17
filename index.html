@@ -16,37 +16,43 @@
   <h1>Політика конфіденційності</h1>
   <p class="meta">Застосунок «Мапа тривог» для Android, пакет <code>ua.airalert.map</code>.<br>Оновлено 17 грудня 2026.</p>
 
-  <p>Ця сторінка описує, які дані застосунок зберігає на телефоні і куди він звертається в мережі. У розробника немає власного сервера для цього застосунку, облікового запису і аналітики.</p>
+  <p>Ця сторінка описує, що застосунок зберігає на телефоні і куди звертається в мережі. У розробника немає власного сервера, облікового запису і реклами.</p>
 
   <h2>Що зберігається на телефоні</h2>
   <ul>
-    <li>Список регіонів, на які ви підписалися, і перемикач фонових сповіщень.</li>
-    <li>Ключ API, якщо ви його зберегли в налаштуваннях. Він лишається на цьому телефоні, у резервну копію Android не входить і з телефону нікуди не надсилається.</li>
+    <li>Регіони, на які ви підписалися, і перемикач фонових сповіщень.</li>
     <li>Кеш мапи тривог і довідника регіонів, щоб екран відкривався без мережі.</li>
+    <li>Випадковий ідентифікатор встановлення. Він створюється на телефоні і не є номером пристрою, ім’ям чи обліковим записом.</li>
+    <li>Спільний ключ API повітряної тривоги, якщо застосунок його отримав. Це ключ застосунку, не особистий ключ користувача.</li>
   </ul>
 
   <h2>Куди йдуть запити</h2>
-  <p>Застосунок завантажує стан тривог, довідник регіонів і добову історію з <a href="https://tryvoha.online/">tryvoha.online</a>. У запиті історії є ідентифікатор регіону, який ви відкрили. Разом із запитом передається технічний рядок <code>User-Agent: AirAlertMap/0.1 Android</code>. Ім’я, адреса електронної пошти, номер телефону, місцезнаходження і рекламний ідентифікатор не передаються.</p>
-  <p>Ці запити отримує оператор tryvoha.online, не розробник застосунку.</p>
+  <p>Коли ключ API є, застосунок запитує стан тривог, регіони й історію в <a href="https://api.ukrainealarm.com/">api.ukrainealarm.com</a>. Ключ іде в заголовку <code>Authorization</code>. У запиті історії є ідентифікатор відкритого регіону.</p>
+  <p>Ключ може бути вбудований у збірку або прочитаний з Firebase Remote Config. Запит до Google (<a href="https://firebase.google.com/">Firebase</a>) містить ідентифікатор застосунку Firebase, назву пакета, версію збірки і випадковий ідентифікатор встановлення. Він потрібен лише щоб отримати спільний ключ API.</p>
+  <p>Якщо ключа немає, мапа бере відкриті дані з <a href="https://tryvoha.online/">tryvoha.online</a>. У запиті історії також є ідентифікатор регіону.</p>
+  <p>Кожен запит надсилає технічний рядок <code>User-Agent: AirAlertMap/0.1 Android</code>. Ім’я, адреса електронної пошти, номер телефону, місцезнаходження і рекламний ідентифікатор не передаються.</p>
+  <p>Ці запити отримують api.ukrainealarm.com, Google Firebase і tryvoha.online. Розробник застосунку їх не отримує.</p>
 
   <h2>Чого застосунок не робить</h2>
   <ul>
     <li>Не просить геолокацію, контакти, фото чи доступ до файлів.</li>
-    <li>Не показує рекламу і не підключає аналітику.</li>
+    <li>Не показує рекламу.</li>
     <li>Не створює обліковий запис і не збирає дані дітей свідомо. Застосунок не призначений спеціально для дітей.</li>
   </ul>
 
   <h2>Сповіщення</h2>
-  <p>Сповіщення створює сам телефон після чергової перевірки tryvoha.online. Окремого push-сервера розробника немає.</p>
+  <p>Сповіщення створює сам телефон після чергової перевірки джерела тривог. Окремого push-сервера розробника немає.</p>
 
   <h2>Контакт</h2>
   <p>Питання щодо цієї політики: <a href="https://github.com/uasm1le">github.com/uasm1le</a>.</p>
 
   <h2>Privacy policy (English)</h2>
   <p class="meta">Android app “Мапа тривог”, package <code>ua.airalert.map</code>. Updated 17 December 2026.</p>
-  <p>The developer does not run a backend, account system, or analytics for this app.</p>
-  <p>On the device the app stores the regions you subscribe to, the background-notification switch, an API key if you save one, and a cache of alert and region data. The API key stays on the phone, is excluded from Android backup, and is not sent anywhere.</p>
-  <p>The app loads alert status, the region directory, and 24-hour history from <a href="https://tryvoha.online/">tryvoha.online</a>. A history request includes the region id you opened. Requests send the technical header <code>User-Agent: AirAlertMap/0.1 Android</code>. The app does not send your name, email, phone number, location, or advertising id. tryvoha.online receives these requests; the developer does not.</p>
+  <p>The developer does not run a backend, account system, or advertising for this app.</p>
+  <p>On the device the app stores the regions you subscribe to, the background-notification switch, a cache of alert and region data, a random installation id, and the shared air-alert API key if the app has one. The installation id is created on the phone. It is not a hardware id, name, or account. The API key belongs to the app, not to you personally.</p>
+  <p>When that key is available, the app loads alerts, regions, and history from <a href="https://api.ukrainealarm.com/">api.ukrainealarm.com</a> and sends the key in the <code>Authorization</code> header. A history request includes the region id you opened. The key may be built into the app or read from Firebase Remote Config. The request to Google Firebase includes the Firebase app id, package name, app version, and the random installation id, and is used only to fetch the shared key.</p>
+  <p>If there is no key, the app loads public alert data from <a href="https://tryvoha.online/">tryvoha.online</a>. Those history requests also include the region id.</p>
+  <p>Requests send <code>User-Agent: AirAlertMap/0.1 Android</code>. The app does not send your name, email, phone number, location, or advertising id. api.ukrainealarm.com, Google Firebase, and tryvoha.online receive the requests above. The developer does not.</p>
   <p>The app does not request location, contacts, photos, or files, does not show ads, and is not directed at children. Notifications are created on the phone. There is no developer push server.</p>
   <p>Contact: <a href="https://github.com/uasm1le">github.com/uasm1le</a>.</p>
 </body>
